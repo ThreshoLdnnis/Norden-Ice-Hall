@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="description" content="Pick a section, see the view from your seat, and hold it.">
+  <meta name="theme-color" content="#0a0405">
+  <title>Norden Ice Hall, choose your seat</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Crect width='32' height='32' rx='8' fill='%2314080b'/%3E%3Crect x='5' y='8' width='22' height='16' rx='7' fill='%23d0dae1'/%3E%3Cpath stroke='%237b2a32' stroke-width='2' d='M16 8v16'/%3E%3C/svg%3E">
+  <link rel="preload" href="assets/bebas-neue.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"}}</script>
+</head>
+<body data-state="overview" class="loading">
+  <canvas id="gl" tabindex="0" aria-label="The arena in 3D. Arrow keys move between sections or free seats, Enter opens one, Escape goes back."></canvas>
+  <div id="still" aria-hidden="true"></div>
+  <div id="opening"><span>Opening up the rink</span></div>
+  <header>
+    <button id="nav" type="button" aria-controls="panel" aria-expanded="false">
+      <svg viewBox="0 0 20 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path id="listIcon" d="M0 2h3M6 2h14M0 8h3M6 8h14M0 14h3M6 14h14"/>
+        <path id="arrowIcon" d="M8.5 1 1.5 8l7 7M2 8h18"/>
+      </svg><span>Section list</span>
+    </button>
+    <h1>NORDEN ICE HALL</h1>
+    <div id="match">
+      <p><strong>Norden Wolves</strong><span>v</span><strong>Calder Bay</strong></p>
+      <p>Saturday 13 March 2027, 19:45, League Night</p>
+    </div>
+  </header>
+  <div class="tag" aria-hidden="true"><div><b></b><span></span><p></p></div><i></i></div>
+  <div class="tag" aria-hidden="true"><div><b></b><span></span><p></p></div><i></i></div>
+  <section id="info" aria-live="polite">
+    <div id="what">
+      <div id="no" hidden></div>
+      <div><div id="name">Choose a section</div><p id="line">Lower Tier from $51, Club Level from $190, Upper Tier from $32</p></div>
+    </div>
+    <p id="hint" hidden></p>
+    <button id="cta" type="button" hidden><span></span><span></span></button>
+  </section>
+  <aside id="panel" inert aria-labelledby="sectionTitle">
+    <div id="panelHead"><h2 id="sectionTitle">Section list</h2>
+      <button type="button" id="close" aria-label="Close section list"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 1l14 14M15 1 1 15" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+    </div>
+    <div id="rows"></div>
+  </aside>
+  <script type="module" src="arena.js"></script>
+</body>
+</html>
